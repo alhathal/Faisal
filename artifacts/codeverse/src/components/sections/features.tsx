@@ -1,121 +1,180 @@
 import { motion } from "framer-motion";
+import { useRef } from "react";
 import { Zap, Cpu, Code2, Layers, Globe, Shield } from "lucide-react";
+import { PrismCanvas } from "@/components/ui/prism-canvas";
 
 const features = [
-  {
-    icon: Zap,
-    title: "Hyper-Execution",
-    description: "Compile and deploy in milliseconds with our global edge network powered by next-gen V8 engines."
-  },
-  {
-    icon: Cpu,
-    title: "Neural Engine",
-    description: "AI-assisted coding that predicts your next move and writes boilerplate before you even think it."
-  },
-  {
-    icon: Code2,
-    title: "Infinite Syntax",
-    description: "Support for over 50 languages with real-time distributed language servers for instant feedback."
-  },
-  {
-    icon: Layers,
-    title: "Quantum State",
-    description: "Time-travel debugging allows you to step through state changes across your entire distributed system."
-  },
-  {
-    icon: Globe,
-    title: "Edge Matrix",
-    description: "Your code runs simultaneously in 300+ regions worldwide, guaranteeing zero latency for any user."
-  },
-  {
-    icon: Shield,
-    title: "Fort Knox Auth",
-    description: "Enterprise-grade security with quantum-resistant encryption baked into the compiler itself."
-  }
+  { icon: Zap, title: "Hyper-Execution", description: "Compile and deploy in milliseconds with our global edge network." },
+  { icon: Cpu, title: "Neural Engine", description: "AI-assisted coding that predicts your next move before you think it." },
+  { icon: Code2, title: "Infinite Syntax", description: "50+ languages with real-time distributed language servers." },
+  { icon: Layers, title: "Quantum State", description: "Time-travel debugging across your entire distributed system." },
+  { icon: Globe, title: "Edge Matrix", description: "Your code runs in 300+ regions with zero latency for any user." },
+  { icon: Shield, title: "Fort Knox Auth", description: "Quantum-resistant encryption baked into the compiler itself." },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { type: "spring", stiffness: 100, damping: 15 }
-  }
-};
-
 export const Features = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
   return (
-    <section className="py-32 bg-white relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-      <div className="absolute -left-[10%] top-[20%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
-      
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-20">
+    <section ref={sectionRef} className="relative min-h-screen overflow-hidden" style={{ background: "#07041a" }}>
+
+      {/* Full-bleed PRISM WebGL background */}
+      <div className="absolute inset-0 z-0">
+        <PrismCanvas className="w-full h-full" />
+      </div>
+
+      {/* Blur overlay — gives the "blur" to the WebGL canvas */}
+      <div
+        className="absolute inset-0 z-10 pointer-events-none"
+        style={{
+          backdropFilter: "blur(1px)",
+          WebkitBackdropFilter: "blur(1px)",
+          background: "linear-gradient(180deg, rgba(7,4,26,0.55) 0%, rgba(7,4,26,0.3) 40%, rgba(7,4,26,0.55) 100%)",
+        }}
+      />
+
+      {/* Purple glow blobs */}
+      <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%)", filter: "blur(40px)" }} />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(167,139,250,0.08) 0%, transparent 70%)", filter: "blur(60px)" }} />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-20 flex flex-col items-center justify-center min-h-screen py-32 px-4">
+
+        {/* Hero text block — glowing, light */}
+        <div className="text-center max-w-4xl mx-auto mb-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center justify-center px-4 py-1.5 mb-6 rounded-full bg-secondary text-primary font-mono text-sm font-medium border border-primary/20 uppercase tracking-widest"
+            className="inline-flex items-center justify-center px-4 py-1.5 mb-8 rounded-full font-mono text-xs tracking-[0.3em] uppercase border"
+            style={{
+              color: "rgba(196,181,253,0.9)",
+              borderColor: "rgba(139,92,246,0.3)",
+              background: "rgba(139,92,246,0.1)",
+              backdropFilter: "blur(12px)",
+              boxShadow: "0 0 20px rgba(139,92,246,0.2), inset 0 1px 0 rgba(255,255,255,0.1)",
+            }}
           >
             Platform Capabilities
           </motion.div>
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
+
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold mb-6 text-foreground"
+            className="text-5xl md:text-7xl font-thin tracking-tight mb-6 leading-[1.05]"
+            style={{
+              color: "rgba(255,255,255,0.95)",
+              textShadow:
+                "0 0 40px rgba(167,139,250,0.6), 0 0 80px rgba(139,92,246,0.35), 0 0 160px rgba(124,58,237,0.2)",
+            }}
           >
-            Built for the <span className="text-primary">Impossible</span>
+            Built for the{" "}
+            <span
+              style={{
+                background: "linear-gradient(135deg, #e9d5ff 0%, #a78bfa 40%, #c4b5fd 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                filter: "drop-shadow(0 0 24px rgba(167,139,250,0.7))",
+              }}
+            >
+              Impossible
+            </span>
           </motion.h2>
-          <motion.p 
+
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-lg text-muted-foreground"
+            className="text-lg font-light max-w-2xl mx-auto leading-relaxed"
+            style={{
+              color: "rgba(196,181,253,0.7)",
+              textShadow: "0 0 30px rgba(139,92,246,0.3)",
+            }}
           >
-            We tore down the traditional computing stack and rebuilt it from atoms up. Everything is faster, smarter, and infinitely scalable.
+            We tore down the traditional computing stack and rebuilt it from atoms up.
+            Everything is faster, smarter, and infinitely scalable.
           </motion.p>
         </div>
 
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
+        {/* Feature cards — glass morphism over the dark prism bg */}
+        <div className="w-full max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {features.map((feature, i) => (
-            <motion.div key={i} variants={itemVariants}>
-              <div className="group relative p-8 rounded-2xl bg-white border border-border hover:border-primary/40 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 overflow-hidden h-full">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                <div className="relative z-10 flex flex-col h-full">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:bg-primary/20">
-                    <feature.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-primary transition-colors">
-                    {feature.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed flex-grow">
-                    {feature.description}
-                  </p>
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: i * 0.07, type: "spring", stiffness: 90, damping: 18 }}
+              whileHover={{ y: -4, scale: 1.02 }}
+              className="group relative p-7 rounded-2xl overflow-hidden cursor-default"
+              style={{
+                background: "rgba(255,255,255,0.04)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                border: "1px solid rgba(167,139,250,0.18)",
+                boxShadow: "0 4px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08)",
+                transition: "all 0.4s cubic-bezier(0.4,0,0.2,1)",
+              }}
+            >
+              {/* Hover glow */}
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl"
+                style={{
+                  background: "radial-gradient(circle at 50% 0%, rgba(167,139,250,0.12) 0%, transparent 60%)",
+                  boxShadow: "inset 0 1px 0 rgba(167,139,250,0.3)",
+                }}
+              />
+
+              {/* Animated border glow on hover */}
+              <div
+                className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{ border: "1px solid rgba(167,139,250,0.4)", boxShadow: "0 0 20px rgba(139,92,246,0.2)" }}
+              />
+
+              <div className="relative z-10 flex flex-col h-full">
+                {/* Icon */}
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110"
+                  style={{
+                    background: "rgba(139,92,246,0.15)",
+                    border: "1px solid rgba(167,139,250,0.25)",
+                    boxShadow: "0 0 16px rgba(139,92,246,0.2)",
+                  }}
+                >
+                  <feature.icon className="w-5 h-5" style={{ color: "#c4b5fd" }} />
                 </div>
+
+                <h3
+                  className="text-lg font-light mb-3 transition-all duration-300"
+                  style={{
+                    color: "rgba(255,255,255,0.9)",
+                    textShadow: "0 0 20px rgba(167,139,250,0)",
+                  }}
+                >
+                  {feature.title}
+                </h3>
+                <p className="text-sm font-light leading-relaxed flex-grow" style={{ color: "rgba(196,181,253,0.55)" }}>
+                  {feature.description}
+                </p>
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
+
+      {/* Bottom gradient fade into next white section */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-32 z-30 pointer-events-none"
+        style={{ background: "linear-gradient(to bottom, transparent, #ffffff)" }}
+      />
     </section>
   );
 };
