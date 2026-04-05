@@ -5,7 +5,7 @@ export const Footer = () => {
   const { t, isAr } = useLang();
 
   return (
-    <footer style={{ background: "#07041a", borderTop: "1px solid rgba(167,139,250,0.1)" }} className="py-12 relative z-10">
+    <footer style={{ background: "#07041a", borderTop: "1px solid rgba(167,139,250,0.1)" }} className="py-8 relative z-10">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-8">
 

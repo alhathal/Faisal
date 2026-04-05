@@ -1,5 +1,5 @@
 import { LanguageProvider } from "@/context/language";
-import { LangToggle } from "@/components/ui/lang-toggle";
+import { Header } from "@/components/ui/header";
 import { Hero } from "@/components/sections/hero";
 import { WordScroll } from "@/components/sections/word-scroll";
 import { Features } from "@/components/sections/features";
@@ -16,8 +16,8 @@ export default function Home() {
     <LanguageProvider>
       <div className="bg-white min-h-screen text-foreground selection:bg-primary/30 selection:text-primary">
         <CursorGlow />
-        <LangToggle />
-        <main>
+        <Header />
+        <main className="pt-14">
           <Hero />
           <WordScroll />
           <Features />

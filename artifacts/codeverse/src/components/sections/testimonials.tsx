@@ -24,13 +24,13 @@ export const Testimonials = () => {
   ];
 
   return (
-    <section className="py-32 relative overflow-hidden" style={{ background: "linear-gradient(180deg, #f8f5ff 0%, #ffffff 100%)" }}>
+    <section className="py-16 relative overflow-hidden" style={{ background: "linear-gradient(180deg, #f8f5ff 0%, #ffffff 100%)" }}>
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 rounded-full font-mono text-xs tracking-widest uppercase"
             style={{ background: "rgba(167,139,250,0.08)", border: "1px solid rgba(167,139,250,0.2)", color: "#7c3aed" }}>

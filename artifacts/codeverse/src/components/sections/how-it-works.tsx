@@ -32,11 +32,11 @@ export const HowItWorks = () => {
   ];
 
   return (
-    <section className="py-32 bg-white relative">
+    <section className="py-16 bg-white relative">
       <div className="absolute top-0 inset-x-0 h-px"
         style={{ background: "linear-gradient(to right, transparent, rgba(167,139,250,0.3), transparent)" }} />
       <div className="container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-24">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

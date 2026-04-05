@@ -60,7 +60,7 @@ export const Hero = () => {
           transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
           className="leading-[1.08] tracking-tight mb-4"
           style={{
-            fontSize: "clamp(3rem, 9vw, 7.5rem)",
+            fontSize: "clamp(2.5rem, 9vw, 7.5rem)",
             fontWeight: 200,
             color: "rgba(255,255,255,0.97)",
             textShadow: "0 0 60px rgba(167,139,250,0.35), 0 2px 40px rgba(0,0,0,0.15)",
@@ -113,9 +113,9 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="font-light leading-relaxed mb-3 max-w-2xl"
+          className="font-light leading-relaxed mb-3 max-w-2xl px-2"
           style={{
-            fontSize: "clamp(1rem, 2.2vw, 1.35rem)",
+            fontSize: "clamp(0.95rem, 2.2vw, 1.25rem)",
             color: "rgba(255,255,255,0.7)",
           }}
         >

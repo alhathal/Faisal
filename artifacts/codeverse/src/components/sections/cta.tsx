@@ -6,7 +6,7 @@ export const CTA = () => {
   const { t } = useLang();
 
   return (
-    <section className="py-32 relative overflow-hidden" style={{ background: "#07041a" }}>
+    <section className="py-20 relative overflow-hidden" style={{ background: "#07041a" }}>
       {/* Purple glow blobs */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
         style={{ background: "radial-gradient(circle, rgba(109,40,217,0.18) 0%, transparent 70%)", filter: "blur(60px)" }} />

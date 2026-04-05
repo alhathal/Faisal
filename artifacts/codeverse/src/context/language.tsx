@@ -24,7 +24,12 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <LanguageContext.Provider value={{ lang, toggle, t, isAr }}>
-      <div dir={isAr ? "rtl" : "ltr"}>{children}</div>
+      <div
+        dir={isAr ? "rtl" : "ltr"}
+        style={isAr ? { fontFamily: "'Cairo', system-ui, sans-serif" } : {}}
+      >
+        {children}
+      </div>
     </LanguageContext.Provider>
   );
 };

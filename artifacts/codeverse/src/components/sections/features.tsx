@@ -54,10 +54,10 @@ export const Features = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 flex flex-col items-center justify-center min-h-screen py-32 px-4">
+      <div className="relative z-20 flex flex-col items-center justify-center min-h-screen py-16 px-4 sm:px-6">
 
         {/* Hero text block — glowing, light */}
-        <div className="text-center max-w-4xl mx-auto mb-24">
+        <div className="text-center max-w-4xl mx-auto mb-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

@@ -118,7 +118,7 @@ export const WordScroll = () => {
           .ws-list li:first-child { animation: none; opacity: 1; }
           .ws-list li:last-child  { animation: none; opacity: 0.85; }
         }
-        .ws-spacer { height: 20vh; }
+        .ws-spacer { height: 8vh; }
       `}</style>
 
       <div className="ws-spacer" />
