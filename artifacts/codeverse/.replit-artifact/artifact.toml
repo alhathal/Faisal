@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "CodeVerse"
+version = "1.0.0"
+id = "artifacts/codeverse"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22549
+
+[services.development]
+run = "pnpm --filter @workspace/codeverse run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/codeverse", "run", "build" ]
+publicDir = "artifacts/codeverse/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22549"
+BASE_PATH = "/"
