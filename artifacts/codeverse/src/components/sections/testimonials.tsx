@@ -1,58 +1,68 @@
 import { motion } from "framer-motion";
-
-const testimonials = [
-  {
-    quote: "It's like someone took the best parts of every developer tool, injected them with superpowers, and put them in a beautifully designed package.",
-    author: "Sarah Chen",
-    role: "Lead Architect, TechCorp"
-  },
-  {
-    quote: "We migrated our entire microservices architecture to CodeVerse in a weekend. Our deployment times went from 15 minutes to 1.2 seconds. Absurd.",
-    author: "Marcus Johnson",
-    role: "CTO, StartupX"
-  },
-  {
-    quote: "I used to spend 40% of my time fighting with DevOps tooling. Now I just write code and CodeVerse handles the rest. It feels like magic.",
-    author: "Elena Rodriguez",
-    role: "Senior Engineer, CloudScale"
-  }
-];
+import { useLang } from "@/context/language";
+import { Code2, Globe, Smartphone } from "lucide-react";
 
 export const Testimonials = () => {
+  const { t } = useLang();
+
+  const facts = [
+    {
+      icon: Globe,
+      stat: t("Web & Mobile", "ويب وموبايل"),
+      desc: t("Full-stack web applications and native mobile apps, built with modern tools and clean architecture.", "تطبيقات ويب متكاملة وتطبيقات موبايل أصيلة، مبنية بأدوات حديثة وبنية نظيفة."),
+    },
+    {
+      icon: Code2,
+      stat: t("4+ Platforms", "4+ منصات"),
+      desc: t("Shipping across Web, iOS, Android, and backend systems — across multiple industries and use cases.", "الشحن عبر الويب وiOS وأندرويد والأنظمة الخلفية — عبر صناعات وحالات استخدام متعددة."),
+    },
+    {
+      icon: Smartphone,
+      stat: t("Real Users", "مستخدمون حقيقيون"),
+      desc: t("Projects built for actual production use — not just demos. Real apps, real scale, real feedback.", "مشاريع مبنية للاستخدام الإنتاجي الفعلي — ليس مجرد عروض توضيحية. تطبيقات حقيقية، توسع حقيقي."),
+    },
+  ];
+
   return (
-    <section className="py-32 bg-secondary/50 relative overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
+    <section className="py-32 relative overflow-hidden" style={{ background: "linear-gradient(180deg, #f8f5ff 0%, #ffffff 100%)" }}>
+      <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold">Loved by top engineers</h2>
+          <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 rounded-full font-mono text-xs tracking-widest uppercase"
+            style={{ background: "rgba(167,139,250,0.08)", border: "1px solid rgba(167,139,250,0.2)", color: "#7c3aed" }}>
+            {t("What I Do", "ماذا أفعل")}
+          </div>
+          <h2 className="tracking-tight" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 200, color: "#1a1a2e" }}>
+            {t("I build across\nevery platform.", "أبني عبر\nكل منصة.")}
+          </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {testimonials.map((t, i) => (
+        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          {facts.map((f, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.15, type: "spring" }}
-              className="bg-white p-8 rounded-2xl border border-border shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all"
+              transition={{ delay: i * 0.12, type: "spring" }}
+              whileHover={{ y: -5 }}
+              className="p-8 rounded-2xl"
+              style={{
+                background: "#ffffff",
+                border: "1px solid rgba(167,139,250,0.12)",
+                boxShadow: "0 4px 24px rgba(167,139,250,0.06)",
+              }}
             >
-              <div className="flex gap-1 mb-6 text-primary">
-                {[1,2,3,4,5].map(star => (
-                  <svg key={star} className="w-5 h-5 fill-current" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6"
+                style={{ background: "rgba(167,139,250,0.1)", border: "1px solid rgba(167,139,250,0.2)" }}>
+                <f.icon className="w-5 h-5" style={{ color: "#7c3aed" }} />
               </div>
-              <p className="text-foreground text-lg italic mb-8 leading-relaxed">"{t.quote}"</p>
-              <div>
-                <div className="font-bold text-foreground">{t.author}</div>
-                <div className="text-primary text-sm font-medium">{t.role}</div>
-              </div>
+              <div className="text-2xl font-light mb-3" style={{ color: "#1a1a2e", fontWeight: 300 }}>{f.stat}</div>
+              <p className="font-light leading-relaxed" style={{ color: "rgba(0,0,0,0.45)", fontSize: "0.95rem" }}>{f.desc}</p>
             </motion.div>
           ))}
         </div>

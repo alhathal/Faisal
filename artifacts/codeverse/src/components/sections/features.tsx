@@ -1,19 +1,31 @@
 import { motion } from "framer-motion";
 import { useRef } from "react";
-import { Zap, Cpu, Code2, Layers, Globe, Shield } from "lucide-react";
+import { Globe, Smartphone, Server, Layers, Code2, Cpu } from "lucide-react";
 import { PrismCanvas } from "@/components/ui/prism-canvas";
+import { useLang } from "@/context/language";
 
-const features = [
-  { icon: Zap, title: "Hyper-Execution", description: "Compile and deploy in milliseconds with our global edge network." },
-  { icon: Cpu, title: "Neural Engine", description: "AI-assisted coding that predicts your next move before you think it." },
-  { icon: Code2, title: "Infinite Syntax", description: "50+ languages with real-time distributed language servers." },
-  { icon: Layers, title: "Quantum State", description: "Time-travel debugging across your entire distributed system." },
-  { icon: Globe, title: "Edge Matrix", description: "Your code runs in 300+ regions with zero latency for any user." },
-  { icon: Shield, title: "Fort Knox Auth", description: "Quantum-resistant encryption baked into the compiler itself." },
+const featuresEn = [
+  { icon: Globe, title: "Web Development", description: "Full-stack web apps with modern frameworks, clean architecture, and production-grade performance." },
+  { icon: Smartphone, title: "iOS Development", description: "Native iOS apps with SwiftUI, polished to pixel-perfect quality and shipped to the App Store." },
+  { icon: Smartphone, title: "Android Development", description: "Native Android apps with Jetpack Compose — fast, responsive, and built for real users." },
+  { icon: Server, title: "Backend Systems", description: "Distributed backends, REST APIs, databases, and cloud infrastructure engineered to scale." },
+  { icon: Layers, title: "System Design", description: "Architecture decisions that hold up — microservices, queues, caches, and data pipelines." },
+  { icon: Cpu, title: "Design & UI/UX", description: "Interfaces that feel as good as they look. Design systems, prototypes, and visual identity." },
+];
+
+const featuresAr = [
+  { icon: Globe, title: "تطوير الويب", description: "تطبيقات ويب متكاملة بأطر عمل حديثة، بنية نظيفة، وأداء على مستوى الإنتاج." },
+  { icon: Smartphone, title: "تطوير iOS", description: "تطبيقات iOS أصيلة بـ SwiftUI، مصقَّلة بجودة عالية ومُرسَلة لـ App Store." },
+  { icon: Smartphone, title: "تطوير أندرويد", description: "تطبيقات أندرويد أصيلة بـ Jetpack Compose — سريعة وسلسة ومبنية للمستخدمين الحقيقيين." },
+  { icon: Server, title: "الأنظمة الخلفية", description: "خلفيات موزعة، REST APIs، قواعد بيانات، وبنية تحتية سحابية مهيأة للتوسع." },
+  { icon: Layers, title: "تصميم الأنظمة", description: "قرارات معمارية تصمد — microservices، طوابير، ذاكرات تخزين مؤقت، وخطوط بيانات." },
+  { icon: Cpu, title: "التصميم وتجربة المستخدم", description: "واجهات تُشعر بالجودة بقدر ما تبدو عليها. أنظمة تصميم، نماذج أولية، وهوية بصرية." },
 ];
 
 export const Features = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const { t, isAr } = useLang();
+  const features = isAr ? featuresAr : featuresEn;
 
   return (
     <section ref={sectionRef} className="relative min-h-screen overflow-hidden" style={{ background: "#07041a" }}>
@@ -59,7 +71,7 @@ export const Features = () => {
               boxShadow: "0 0 20px rgba(139,92,246,0.2), inset 0 1px 0 rgba(255,255,255,0.1)",
             }}
           >
-            Platform Capabilities
+            {t("What I Build", "ماذا أبني")}
           </motion.div>
 
           <motion.h2
@@ -74,7 +86,7 @@ export const Features = () => {
                 "0 0 40px rgba(167,139,250,0.6), 0 0 80px rgba(139,92,246,0.35), 0 0 160px rgba(124,58,237,0.2)",
             }}
           >
-            Built for the{" "}
+            {t("Every", "كل")}{" "}
             <span
               style={{
                 background: "linear-gradient(135deg, #e9d5ff 0%, #a78bfa 40%, #c4b5fd 100%)",
@@ -84,7 +96,7 @@ export const Features = () => {
                 filter: "drop-shadow(0 0 24px rgba(167,139,250,0.7))",
               }}
             >
-              Impossible
+              {t("platform.", "منصة.")}
             </span>
           </motion.h2>
 
@@ -99,8 +111,10 @@ export const Features = () => {
               textShadow: "0 0 30px rgba(139,92,246,0.3)",
             }}
           >
-            We tore down the traditional computing stack and rebuilt it from atoms up.
-            Everything is faster, smarter, and infinitely scalable.
+            {t(
+              "Web, iOS, Android, backend, systems — I build across the full stack with a focus on craft and performance.",
+              "ويب، iOS، أندرويد، خلفية، أنظمة — أبني عبر المكدس الكامل مع التركيز على الحرفية والأداء."
+            )}
           </motion.p>
         </div>
 

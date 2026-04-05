@@ -1,195 +1,212 @@
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { Terminal, ChevronRight } from "lucide-react";
 import { LiquidGradient } from "@/components/ui/liquid-gradient";
+import { useLang } from "@/context/language";
+import { MessageCircle, Mail, ChevronDown } from "lucide-react";
 
-const codeSnippet = `const engine = new CodeVerse.Engine({
-  mode: "insane",
-  particles: true,
-  performance: "maximum"
-});
-
-await engine.ignite();
-console.log("Welcome to the future.");`;
+const floaters = [
+  { text: "=>", left: "8%",  top: "18%", delay: 0 },
+  { text: "{}", left: "82%", top: "12%", delay: 1 },
+  { text: "[]", left: "76%", top: "72%", delay: 2 },
+  { text: ";",  left: "14%", top: "78%", delay: 0.5 },
+  { text: "async", left: "18%", top: "50%", delay: 1.5 },
+  { text: "await", left: "87%", top: "44%", delay: 2.5 },
+];
 
 export const Hero = () => {
-  const [displayedCode, setDisplayedCode] = useState("");
-
-  useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      setDisplayedCode(codeSnippet.substring(0, i));
-      i++;
-      if (i > codeSnippet.length) clearInterval(interval);
-    }, 50);
-    return () => clearInterval(interval);
-  }, []);
+  const { t, isAr } = useLang();
 
   return (
     <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
-      {/* Liquid gradient WebGL background */}
       <LiquidGradient />
 
-      {/* Floating Syntax Elements */}
+      {/* Floating syntax decorations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-        {[
-          { text: "=>", left: "10%", top: "20%", delay: 0 },
-          { text: "{}", left: "80%", top: "15%", delay: 1 },
-          { text: "[]", left: "75%", top: "70%", delay: 2 },
-          { text: ";", left: "15%", top: "80%", delay: 0.5 },
-          { text: "async", left: "20%", top: "50%", delay: 1.5 },
-          { text: "await", left: "85%", top: "40%", delay: 2.5 },
-        ].map((item, i) => (
+        {floaters.map((item, i) => (
           <motion.div
             key={i}
-            className="absolute text-primary/20 font-mono text-4xl font-light"
+            className="absolute font-mono text-4xl font-extralight"
+            style={{ left: item.left, top: item.top, color: "rgba(255,255,255,0.15)" }}
             initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: [0, 0.4, 0], y: -100 }}
-            transition={{
-              duration: 5,
-              delay: item.delay,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            style={{ left: item.left, top: item.top }}
+            animate={{ opacity: [0, 0.5, 0], y: -120 }}
+            transition={{ duration: 6, delay: item.delay, repeat: Infinity, ease: "linear" }}
           >
             {item.text}
           </motion.div>
         ))}
       </div>
 
-      <div className="container relative z-20 mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+      {/* Content */}
+      <div className="container relative z-20 mx-auto px-6 flex flex-col items-center text-center max-w-5xl">
+
+        {/* Logo */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-2xl"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="mb-8"
         >
-          {/* Status badge — liquid glass */}
-          <div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-primary font-mono text-sm mb-8 border"
-            style={{
-              background: "rgba(167, 139, 250, 0.12)",
-              backdropFilter: "blur(12px)",
-              WebkitBackdropFilter: "blur(12px)",
-              borderColor: "rgba(167, 139, 250, 0.3)",
-              boxShadow: "0 2px 16px rgba(167,139,250,0.15), inset 0 1px 0 rgba(255,255,255,0.6)",
-            }}
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-            </span>
-            System Online
-          </div>
-
-          {/* Headline — thin fonts */}
-          <h1 className="text-6xl lg:text-8xl font-thin tracking-tight text-foreground mb-6 leading-[1.05]">
-            Code The{" "}
-            <br />
-            <span className="font-light text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-violet-500">
-              Future.
-            </span>
-          </h1>
-
-          <p className="text-xl font-light text-foreground/60 mb-10 leading-relaxed max-w-lg">
-            The most powerful developer platform ever created. Build, ship, and scale at the speed of thought.
-          </p>
-
-          <div className="flex items-center gap-4 flex-wrap">
-            {/* Primary liquid glass button */}
-            <motion.button
-              whileHover={{ scale: 1.04, boxShadow: "0 8px 32px rgba(167,139,250,0.45), inset 0 1px 0 rgba(255,255,255,0.5)" }}
-              whileTap={{ scale: 0.97 }}
-              className="px-8 py-4 rounded-2xl font-light text-lg flex items-center gap-2 transition-all duration-300 text-violet-900"
-              style={{
-                background: "rgba(167, 139, 250, 0.25)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                border: "1px solid rgba(167, 139, 250, 0.5)",
-                boxShadow: "0 4px 24px rgba(167,139,250,0.25), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -1px 0 rgba(167,139,250,0.2)",
-              }}
-            >
-              Start Building <ChevronRight className="w-5 h-5" />
-            </motion.button>
-
-            {/* Secondary liquid glass button */}
-            <motion.button
-              whileHover={{ scale: 1.04, boxShadow: "0 8px 32px rgba(167,139,250,0.2), inset 0 1px 0 rgba(255,255,255,0.8)" }}
-              whileTap={{ scale: 0.97 }}
-              className="px-8 py-4 rounded-2xl font-light text-lg transition-all duration-300 text-foreground/70"
-              style={{
-                background: "rgba(255, 255, 255, 0.35)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                border: "1px solid rgba(255,255,255,0.6)",
-                boxShadow: "0 4px 24px rgba(167,139,250,0.08), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(167,139,250,0.1)",
-              }}
-            >
-              Read Docs
-            </motion.button>
-          </div>
+          <img
+            src="/logo.png"
+            alt="Faisal Alhathal"
+            className="h-16 w-auto"
+            style={{ filter: "drop-shadow(0 0 20px rgba(167,139,250,0.5)) brightness(1.05)" }}
+          />
         </motion.div>
 
-        {/* Terminal card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, rotateY: 10 }}
-          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-          transition={{ duration: 1, delay: 0.2, type: "spring" }}
-          className="relative perspective-1000"
+        {/* Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+          className="leading-[1.08] tracking-tight mb-4"
+          style={{
+            fontSize: "clamp(3rem, 9vw, 7.5rem)",
+            fontWeight: 200,
+            color: "rgba(255,255,255,0.97)",
+            textShadow: "0 0 60px rgba(167,139,250,0.35), 0 2px 40px rgba(0,0,0,0.15)",
+          }}
         >
-          <div
-            className="absolute inset-0 blur-3xl -z-10 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(167,139,250,0.25) 0%, transparent 70%)" }}
-          />
-          <div
-            className="rounded-2xl overflow-hidden shadow-2xl"
+          {isAr ? (
+            <>
+              مرحباً،&nbsp;
+              <span style={{
+                background: "linear-gradient(135deg, #fff 0%, #e9d5ff 40%, #c4b5fd 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                fontWeight: 300,
+              }}>
+                أنا فيصل
+              </span>
+            </>
+          ) : (
+            <>
+              Hi, I'm{" "}
+              <span style={{
+                background: "linear-gradient(135deg, #fff 0%, #e9d5ff 40%, #c4b5fd 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                fontWeight: 300,
+              }}>
+                Faisal.
+              </span>
+            </>
+          )}
+        </motion.h1>
+
+        {/* Arabic full name */}
+        {isAr && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="font-light mb-2"
+            style={{ color: "rgba(196,181,253,0.8)", fontSize: "clamp(1rem, 2vw, 1.3rem)", fontFamily: "system-ui" }}
+          >
+            فيصل فواز الهذال
+          </motion.p>
+        )}
+
+        {/* Tagline */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="font-light leading-relaxed mb-3 max-w-2xl"
+          style={{
+            fontSize: "clamp(1rem, 2.2vw, 1.35rem)",
+            color: "rgba(255,255,255,0.7)",
+          }}
+        >
+          {t(
+            "15 y/o developer & designer from Riyadh, Saudi Arabia.",
+            "مطوّر ومصمم من الرياض، المملكة العربية السعودية، عمره 15 عاماً."
+          )}
+        </motion.p>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="font-light mb-10"
+          style={{
+            fontSize: "clamp(0.85rem, 1.5vw, 1rem)",
+            color: "rgba(196,181,253,0.6)",
+            letterSpacing: "0.08em",
+          }}
+        >
+          {t("Fluent in English & Arabic · High School · Riyadh", "متحدث بالعربية والإنجليزية · طالب ثانوية · الرياض")}
+        </motion.p>
+
+        {/* Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="flex items-center gap-4 flex-wrap justify-center"
+        >
+          {/* WhatsApp button */}
+          <motion.a
+            href="https://wa.me/966598116198"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+            className="flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-light text-base"
             style={{
-              background: "rgba(15, 10, 30, 0.82)",
+              background: "rgba(255,255,255,0.12)",
               backdropFilter: "blur(24px)",
               WebkitBackdropFilter: "blur(24px)",
-              border: "1px solid rgba(167,139,250,0.2)",
-              boxShadow: "0 20px 60px rgba(124,58,237,0.25), inset 0 1px 0 rgba(167,139,250,0.15)",
+              border: "1px solid rgba(255,255,255,0.22)",
+              boxShadow: "0 4px 24px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.3)",
+              color: "rgba(255,255,255,0.88)",
             }}
           >
-            <div className="flex items-center px-4 py-3 border-b" style={{ borderColor: "rgba(255,255,255,0.06)", background: "rgba(0,0,0,0.25)" }}>
-              <div className="flex gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                <div className="w-3 h-3 rounded-full bg-green-500/80" />
-              </div>
-              <div className="mx-auto flex items-center gap-2 text-xs font-mono text-white/40 font-light">
-                <Terminal className="w-3 h-3" />
-                terminal — codeverse
-              </div>
-            </div>
-            <div className="p-6 font-mono text-sm sm:text-base leading-relaxed min-h-[250px]">
-              <div className="text-purple-300 font-light">
-                <span className="text-pink-400">import</span>{" "}
-                {"{ "}
-                <span className="text-white font-normal">Engine</span>
-                {" }"}{" "}
-                <span className="text-pink-400">from</span>{" "}
-                <span className="text-green-300">"@codeverse/core"</span>;
-              </div>
-              <br />
-              <div className="text-gray-300 whitespace-pre font-mono font-light">
-                {displayedCode}
-                <motion.span
-                  animate={{ opacity: [1, 0] }}
-                  transition={{ duration: 0.8, repeat: Infinity }}
-                  className="inline-block w-2 h-4 bg-primary align-middle ml-1"
-                />
-              </div>
-            </div>
-          </div>
+            <MessageCircle className="w-4 h-4" style={{ color: "#4ade80" }} />
+            {t("WhatsApp", "واتساب")}
+          </motion.a>
+
+          {/* Email button */}
+          <motion.a
+            href="mailto:faisal@alhathals.com"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+            className="flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-light text-base"
+            style={{
+              background: "rgba(255,255,255,0.07)",
+              backdropFilter: "blur(24px)",
+              WebkitBackdropFilter: "blur(24px)",
+              border: "1px solid rgba(255,255,255,0.14)",
+              boxShadow: "0 4px 24px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.18)",
+              color: "rgba(255,255,255,0.65)",
+            }}
+          >
+            <Mail className="w-4 h-4" />
+            {t("Email Me", "راسلني")}
+          </motion.a>
+        </motion.div>
+
+        {/* Scroll hint */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          style={{ color: "rgba(255,255,255,0.3)" }}
+        >
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChevronDown className="w-5 h-5" />
+          </motion.div>
         </motion.div>
       </div>
 
-      {/* Bottom fade to white for smooth section transition */}
+      {/* Fade to white */}
       <div
         className="absolute bottom-0 left-0 right-0 h-24 z-10 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, transparent, rgba(245,240,255,0.6))" }}
+        style={{ background: "linear-gradient(to bottom, transparent, #ffffff)" }}
       />
     </section>
   );

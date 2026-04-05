@@ -1,4 +1,7 @@
+import { LanguageProvider } from "@/context/language";
+import { LangToggle } from "@/components/ui/lang-toggle";
 import { Hero } from "@/components/sections/hero";
+import { WordScroll } from "@/components/sections/word-scroll";
 import { Features } from "@/components/sections/features";
 import { Showcase } from "@/components/sections/showcase";
 import { Stats } from "@/components/sections/stats";
@@ -10,18 +13,22 @@ import { CursorGlow } from "@/components/ui/cursor-glow";
 
 export default function Home() {
   return (
-    <div className="bg-white min-h-screen text-foreground selection:bg-primary/30 selection:text-primary">
-      <CursorGlow />
-      <main>
-        <Hero />
-        <Features />
-        <Showcase />
-        <Stats />
-        <HowItWorks />
-        <Testimonials />
-        <CTA />
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <div className="bg-white min-h-screen text-foreground selection:bg-primary/30 selection:text-primary">
+        <CursorGlow />
+        <LangToggle />
+        <main>
+          <Hero />
+          <WordScroll />
+          <Features />
+          <Showcase />
+          <Stats />
+          <HowItWorks />
+          <Testimonials />
+          <CTA />
+        </main>
+        <Footer />
+      </div>
+    </LanguageProvider>
   );
 }
